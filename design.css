@@ -1,0 +1,1598 @@
+/* ============================================
+   THEME VARIABLES
+============================================ */
+:root {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --neon-color: #ff004c;
+    --dark-text: #aaaaaa;
+    --black-color: #000000;
+
+    
+    --background-light: #aa3131;
+    --text-light: #111111;
+
+    /* Bubble colors */
+    --bubble-color: rgba(20, 16, 16, 0.3);
+    --bubble-color-light: rgba(0, 0, 0, 0.2);
+}
+
+
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #ffffff;
+    --bubble-color: rgba(255, 255, 255, 0.3);
+}
+
+
+[data-theme="light"] {
+    --bg-color: #1a1a2e;
+    --text-color: #ffffff;
+    --dark-text: #ffffff;
+    --bubble-color: rgba(255, 255, 255, 0.1);
+}
+
+
+[data-theme="light"] .content h2 {
+    color: var(--text-color);
+}
+
+[data-theme="light"] .content p {
+    color: var(--text-color);
+}
+
+[data-theme="light"] .content h2 span {
+    color: var(--text-color);
+}
+
+[data-theme="light"] .content p span {
+    color: var(--text-color);
+}
+
+
+[data-theme="light"] .logo {
+    color: var(--neon-color);
+}
+
+[data-theme="light"] .navbar ul li a {
+    color: var(--text-color);
+}
+
+[data-theme="light"] .typewriter-text,
+[data-theme="light"] .typewriter {
+    border-right-color: var(--neon-color);
+}
+
+
+[data-theme="light"] .btn-primary {
+    background-color: var(--neon-color);
+    color: #ffffff;
+    box-shadow: 0 0 10px var(--neon-color);
+}
+
+[data-theme="light"] .mode-toggle {
+    background-color: transparent;
+    color: var(--neon-color);
+    box-shadow: 0 0 5px var(--neon-color);
+}
+
+[data-theme="light"] .image-container::before {
+    box-shadow: 0 0 10px var(--neon-color), inset 0 0 10px var(--neon-color);
+}
+
+[data-theme="light"] .social-link {
+    background-color: #e20101;
+    border-color: var(--neon-color);
+    box-shadow: 0 0 5px var(--neon-color);
+}
+
+[data-theme="light"] .social-link.facebook {
+    background-color: #6f2da8;
+    border-color: #6f2da8;
+    color: #0c0c0c;
+}
+
+[data-theme="light"] .social-link.email {
+    background-color: var(--neon-color);
+    color: #ffffff;
+}
+                                          
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+.bubbles span:nth-child(11) { width: 18px; height: 18px; left: 10%; animation-duration: 13s; animation-delay: 1s; }
+.bubbles span:nth-child(12) { width: 25px; height: 25px; left: 20%; animation-duration: 16s; animation-delay: 2s; }
+
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: 0.3s ease-in-out;
+}
+
+
+.navbar {
+    display: flex;
+    
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000; 
+    background-color: var(--bg-color); 
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--neon-color); 
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    
+    margin-left: auto; 
+    margin-right: 30px; 
+}
+
+.navbar ul li {
+    margin-left: 30px;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: var(--neon-color);
+}
+
+
+.hero {
+    
+    position: relative; 
+    z-index: 1; 
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 50px;
+    height: calc(100vh - 80px);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.content {
+    flex: 1;
+    max-width: 50%;
+}
+
+.content h1 {
+    font-size: 4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--text-color);
+    
+    text-shadow: 0 0 5px var(--neon-color), 0 0 10px var(--neon-color);
+}
+
+.content h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--dark-text);
+    margin-top: 15px;
+    margin-bottom: 25px;
+}
+
+.content p {
+    color: var(--dark-text);
+    line-height: 1.6;
+    margin-bottom: 40px;
+    font-size: 0.95rem;
+}
+
+/*
+=====================================================
+    TYPEWRITER EFFECT STYLES
+=====================================================
+*/
+
+.typewriter-text, .typewriter {
+    overflow: hidden;
+    white-space: nowrap;
+    display: inline-block;
+    vertical-align: top;
+    border-right: 0.1em solid var(--neon-color);
+    animation: typing 4s steps(40, end) infinite alternate,
+               blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    0% { width: 0; }
+    50% { width: 100%; }  
+    100% { width: 0; }    
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--neon-color); }
+}
+
+
+.actions-and-social {
+    display: flex;
+    align-items: center;
+    gap: 15px; 
+    margin-top: 20px;
+}
+
+
+.actions button {
+    padding: 12px 25px;
+    font-size: 1rem;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-right: 15px;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+/*
+=====================================================
+    ABOUT ME SECTION (Frame Removed)
+=====================================================
+/* --- About Me Section --- */
+.about-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 100px 10%;
+    z-index: 1; /* Content above bubbles */
+    background-color: var(--bg-color);
+}
+
+.about-section h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--neon-color);
+    text-shadow: 0 0 10px var(--neon-color);
+    margin-bottom: 50px;
+    text-align: center;
+    width: 100%;
+}
+
+.about-container {
+    position: relative;
+    z-index: 1; 
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 80px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+/* Image Column */
+.about-image {
+    flex: 0 1 300px;
+    display: flex;
+    justify-content: center;
+}
+
+/* Cards Column */
+.about-cards {
+    flex: 1;
+    min-width: 350px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.about-intro {
+    background: transparent;
+    border: 2px solid var(--neon-color);
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 0 20px rgba(255, 0, 76, 0.2);
+    transition: all 0.3s ease;
+}
+
+.about-intro:hover {
+    box-shadow: 0 0 30px var(--neon-color), inset 0 0 20px rgba(255, 0, 76, 0.1);
+}
+
+.about-intro p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.skill-card-item {
+    background: transparent;
+    border: 2px solid var(--neon-color);
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.skill-card-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, rgba(255, 0, 76, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.skill-card-item:hover {
+    box-shadow: 0 0 25px var(--neon-color), inset 0 0 20px rgba(255, 0, 76, 0.1);
+    transform: translateX(10px);
+}
+
+.skill-card-item:hover::before {
+    opacity: 1;
+}
+
+.skill-card-header {
+    margin-bottom: 10px;
+}
+
+.skill-card-header h3 {
+    font-size: 1.3rem;
+    color: var(--neon-color);
+    text-shadow: 0 0 8px var(--neon-color);
+    margin: 0;
+}
+
+.skill-card-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--neon-color), transparent);
+    margin: 12px 0;
+}
+
+.skill-card-item p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-color);
+    margin: 0;
+}
+
+/* Bubbles Container */
+.about-section .bubbles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0; /* Behind content */
+    overflow: hidden;
+}
+/*============================================
+    PROJECTS SECTION STYLING (For single card)
+============================================ */
+
+/* 1. Centering Logic */
+.education-container.centered-single-card {
+    grid-template-columns: repeat(3, 1fr); 
+    max-width: 1000px; 
+}
+
+.education-container.centered-single-card .education-card {
+    /* Span the card across all columns */
+    grid-column: 1 / -1; 
+    
+    /* Center the card */
+    margin: 0 auto; 
+    
+    /* Set a maximum width for the card */
+    width: min(400px, 90%); 
+}
+
+/* 2. Style for the Clickable Anchor Card */
+.education-card.project-clickable-card {
+    text-decoration: none; /* Removes underline from the anchor tag */
+    color: var(--text-color); /* Keeps text color consistent */
+    cursor: pointer; /* Explicitly show it's clickable */
+    
+    /* Make all content visible (no expansion logic needed) */
+    display: flex;
+    flex-direction: column;
+    height: 100%; 
+    padding-bottom: 20px; 
+}
+
+/* Style for the permanent description */
+.project-description {
+    padding: 15px 20px 0;
+    font-size: 0.9em;
+}
+
+/* Style the Call To Action link at the bottom of the card */
+.project-description .cta-link {
+    margin-top: 20px;
+    font-weight: bold;
+    color: var(--neon-color);
+    transition: text-shadow 0.3s;
+}
+
+/* Hover effect on the whole card */
+.education-card.project-clickable-card:hover {
+    box-shadow: 0 0 25px var(--neon-color-rgba), 0 0 50px var(--neon-color-rgba);
+    transform: translateY(-5px); /* Lift the card slightly */
+}
+
+.education-card.project-clickable-card:hover .cta-link {
+    text-shadow: 0 0 10px var(--neon-color); /* Make the CTA glow on hover */
+}
+.about-section .bubbles span {
+    position: absolute;
+    bottom: -50px;
+    background: var(--bubble-color);
+    border-radius: 50%;
+    animation-name: bubbleUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+/* Localized bubbles for other sections */
+.education-section .bubbles,
+.skills-section .bubbles,
+.contact-section .bubbles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.education-section .bubbles span,
+.skills-section .bubbles span,
+.contact-section .bubbles span {
+    position: absolute;
+    bottom: -50px;
+    background: var(--bubble-color);
+    border-radius: 50%;
+    animation-name: bubbleUp;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+/* Bubble movement animation */
+@keyframes bubbleUp {
+    0% { transform: translateY(0) scale(1); opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { transform: translateY(-120vh) scale(1.5); opacity: 0; }
+}
+
+
+
+/* GLOWING CIRCLE FOR IMAGE */
+.glow-circle {
+    width: 260px;
+    height: 250px;
+    border-radius: 50%;
+    padding: 5px;
+    background: radial-gradient(circle, #ff6ec7, #3a0ca3, #4361ee);
+    box-shadow: 
+        0 0 20px #ff6ec7,
+        0 0 40px #3a0ca3,
+        0 0 60px #4361ee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.glow-circle:hover {
+    transform: scale(1.1);
+    box-shadow: 
+        0 0 30px #ff6ec7,
+        0 0 60px #3a0ca3,
+        0 0 90px #4361ee;
+}
+
+.glow-circle img {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid white;
+    transition: transform 0.4s ease;
+    animation: zoomInOut infinite 4s ease-in-out;
+}
+
+.glow-circle:hover img {
+    animation: zoomInOutFast infinite 2s ease-in-out;
+}
+
+@keyframes zoomInOut {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes zoomInOutFast {
+    0%, 100% { transform: scale(0.95); }
+    50% { transform: scale(1.1); }
+}
+
+/* TEXT ON THE RIGHT */
+.about-text {
+    max-width: 500px;
+}
+
+.about-text h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+    color: var(--neon-color);
+    text-shadow: 0 0 10px var(--neon-color);
+}
+
+.about-text p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+/* Light Mode: About text styles */
+[data-theme="light"] .about-text h1 {
+    color: var(--neon-color);
+    text-shadow: 0 0 10px var(--neon-color);
+}
+
+[data-theme="light"] .about-text p {
+    color: var(--text-color);
+}
+
+/* Primary Button (Neon Fill - Used for View more about me) */
+.btn-primary {
+    background-color: var(--neon-color);
+    color: var(--text-color);
+    box-shadow: 0 0 10px var(--neon-color);
+}
+
+.btn-primary:hover {
+    background-color: #ff3377; /* Slightly lighter on hover */
+    box-shadow: 0 0 15px var(--neon-color);
+}
+
+/* Secondary Button (Neon Outline - Not used in final HTML, but kept for utility) */
+.btn-secondary {
+    background-color: transparent;
+    color: var(--neon-color);
+    border: 2px solid var(--neon-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--neon-color);
+    color: var(--text-color);
+}
+
+/* Icon Spacing inside button */
+.actions-and-social button i {
+    margin-right: 8px;
+}
+
+/* ============================================
+   CONTACT SECTION - CARD GRID
+============================================ */
+.contact-section {
+    min-height: 100vh;
+    padding: 100px 10%;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    z-index: 1;
+    position: relative;
+}
+
+.contact-section h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--neon-color);
+    text-shadow: 0 0 10px var(--neon-color);
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.contact-card {
+    background: transparent;
+    border: 2px solid var(--neon-color);
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contact-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, rgba(255, 0, 76, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.contact-card:hover {
+    box-shadow: 0 0 30px var(--neon-color), inset 0 0 30px rgba(255, 0, 76, 0.1);
+    transform: scale(1.05);
+}
+
+.contact-card:hover::before {
+    opacity: 1;
+}
+
+.contact-icon {
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.contact-header {
+    margin-bottom: 15px;
+}
+
+.contact-header h3 {
+    font-size: 1.5rem;
+    color: var(--neon-color);
+    text-shadow: 0 0 8px var(--neon-color);
+    margin: 0;
+}
+
+.contact-divider {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--neon-color), transparent);
+    margin: 15px 0;
+}
+
+.contact-content {
+    margin-top: 15px;
+}
+
+.contact-content p {
+    font-size: 1rem;
+    color: var(--text-color);
+    margin: 0;
+}
+
+.contact-content a {
+    color: var(--neon-color);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.contact-content a:hover {
+    text-shadow: 0 0 10px var(--neon-color);
+}
+
+/* Light Mode: Contact Section */
+[data-theme="light"] .contact-section h1 {
+    color: var(--neon-color);
+    text-shadow: 0 0 10px var(--neon-color);
+}
+
+[data-theme="light"] .contact-card {
+    border-color: var(--neon-color);
+}
+
+[data-theme="light"] .contact-header h3 {
+    color: var(--neon-color);
+    text-shadow: 0 0 8px var(--neon-color);
+}
+
+[data-theme="light"] .contact-divider {
+    background: linear-gradient(to right, transparent, var(--neon-color), transparent);
+}
+
+/* Center Response Time card content specifically */
+.contact-card.response-time {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.contact-card.response-time .contact-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+/* Make the response-time card sit centered on its own row */
+.contact-card.response-time {
+    grid-column: 1 / -1; /* span full row */
+    justify-self: center; /* center within the grid */
+    width: min(380px, 90%);
+}
+
+/* --- Social Icons Styling --- */
+.social-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px; /* Spacing between the icons */
+}
+
+.social-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 18px;
+    text-decoration: none;
+    transition: box-shadow 0.3s, transform 0.3s;
+    /* Neon Border/Glow effect base */
+    border: 1px solid var(--black-color); 
+    box-shadow: 0 0 5px var(--neon-color);
+}
+
+/* Facebook Style (Purple color requested by user) */
+.social-link.facebook {
+    background-color: #6f2da8; /* Deep Purple Color */
+    color: var(--text-color);
+    border-color: #6f2da8;
+    box-shadow: 0 0 8px #6f2da8;
+}
+
+/* Email Style (Neon Primary Color) */
+.social-link.email {
+    background-color: var(--neon-color); 
+    color: var(--text-color);
+    border-color: var(--neon-color);
+    box-shadow: 0 0 10px var(--neon-color);
+}
+
+/* Instagram Style (Gradient) */
+.social-link.instagram {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: var(--text-color);
+    border-color: #cc2366; 
+    box-shadow: 0 0 8px #cc2366; 
+}
+
+/* Hover Effect: Make them "pop" like neon */
+.social-link:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px var(--neon-color);
+}
+/* ============================================== */
+/* TABBED ABOUT ME INTERFACE STYLING (Not Used for Navigation) */
+/* ============================================== */
+
+/* --- Tab Navigation Bar --- */
+/* NOTE: These styles are now vestigial since navigation is done via scrolling */
+.tab-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px auto;
+    border-bottom: 2px solid var(--dark-text);
+    width: 80%; /* Keeps the nav centered and contained */
+    max-width: 600px;
+}
+/* SMOOTH SLIDE TRANSITION (The key to the smooth scrolling) */
+html {
+    scroll-behavior: smooth;
+}
+
+/* MAIN SECTION SLIDES */
+.section-slide {
+    min-height: 100vh;
+    padding: 100px 10%;
+    color: var(--text-color);
+}
+
+.section-slide h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--neon-color);
+    text-shadow: 0 0 10px var(--neon-color);
+    margin-bottom: 20px;
+    justify-self: center;
+}
+
+.section-slide p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--text-color);
+}
+
+/* Light Mode: Section slide heading neon */
+[data-theme="light"] .section-slide h1 {
+    color: var(--neon-color);
+    text-shadow: 0 0 10px var(--neon-color);
+}
+
+[data-theme="light"] .section-slide p {
+    color: var(--text-color);
+}
+
+/* ============================================
+   EDUCATION SECTION - CARD GRID
+============================================ */
+.education-section {
+    min-height: 100vh;
+    padding: 100px 10%;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    z-index: 1;
+    position: relative;
+}
+
+.education-section h1 {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--neon-color);
+    text-shadow: 0 0 10px var(--neon-color);
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.education-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* When a card is active, hide the other cards */
+.education-card.hidden-card {
+    display: none !important;
+}
+
+/* Center the Passion education card similar to contact response-time */
+.education-card.passion-card {
+    grid-column: 1 / -1; /* span full row */
+    justify-self: center; /* center within the grid */
+    width: min(420px, 90%);
+    text-align: center;
+}
+
+.education-card {
+    background: transparent;
+    border: 2px solid var(--neon-color);
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    min-height: 200px;
+}
+
+.education-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at center, rgba(255, 0, 76, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.education-card:hover {
+    box-shadow: 0 0 30px var(--neon-color), inset 0 0 30px rgba(255, 0, 76, 0.1);
+    transform: scale(1.05);
+}
+
+.education-card:hover::before {
+    opacity: 1;
+}
+
+.education-card.expanded {
+    min-height: auto;
+    transform: scale(1.08);
+}
+
+.card-header {
+    margin-bottom: 15px;
+}
+
+.card-header h3 {
+    font-size: 1.5rem;
+    color: var(--neon-color);
+    text-shadow: 0 0 8px var(--neon-color);
+    margin: 0;
+}
+
+.card-divider {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--neon-color), transparent);
+    margin: 15px 0;
+}
+
+.card-content {
+    margin-top: 15px;
+}
+
+.card-content p {
+    font-size: 1.1rem;
+    color: var(--text-color);
+    margin: 5px 0;
+}
+
+.card-title {
+    font-weight: bold;
+    color: var(--neon-color);
+}
+
+.card-status {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+.card-expanded {
+    display: none;
+    margin-top: 20px;
+    text-align: left;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    animation: slideDown 0.4s ease forwards;
+}
+
+.card-expanded.show {
+    display: block;
+    max-height: 500px;
+}
+
+.card-expanded p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-color);
+    margin: 10px 0;
+}
+
+.card-expanded strong {
+    color: var(--neon-color);
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 500px;
+    }
+}
+
+/* Light Mode: Education Section */
+[data-theme="light"] .education-section h1 {
+    color: var(--neon-color);
+    text-shadow: 0 0 10px var(--neon-color);
+}
+
+[data-theme="light"] .education-card {
+    border-color: var(--neon-color);
+}
+
+[data-theme="light"] .card-header h3 {
+    color: var(--neon-color);
+    text-shadow: 0 0 8px var(--neon-color);
+}
+
+[data-theme="light"] .card-divider {
+    background: linear-gradient(to right, transparent, var(--neon-color), transparent);
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--dark-text);
+    border-bottom: 3px solid transparent;
+    transition: color 0.3s, border-bottom 0.3s;
+    /* Optional: Small text shadow for a subtle lift */
+    text-shadow: 0 0 1px rgba(255, 255, 255, 0.2); 
+}
+
+.tab-btn:hover {
+    color: var(--text-color);
+}
+
+.tab-btn.active {
+    color: var(--neon-color);
+    border-bottom: 3px solid var(--neon-color);
+    text-shadow: 0 0 5px var(--neon-color); /* Neon glow on active tab */
+}
+
+/* --- Tab Content Visibility --- */
+.tab-content-wrapper {
+    padding-top: 30px;
+    min-height: 400px; /* Ensures the frame height is stable when switching tabs */
+}
+
+.tab-pane {
+    /* Base style for content panel */
+    transition: opacity 0.3s ease-in-out;
+}
+
+.tab-pane.hidden {
+    display: none;
+}
+
+/* Ensure the .info-columns (Education/Contact) stay responsive inside the tab */
+.tab-pane .info-columns {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+/* --- Light Mode Adjustments for Tabs --- */
+[data-theme="light"] .tab-btn {
+    color: var(--dark-text);
+    text-shadow: none;
+}
+[data-theme="light"] .tab-btn.active {
+    color: var(--neon-color);
+    border-bottom: 3px solid var(--neon-color);
+    text-shadow: 0 0 5px rgba(255, 0, 76, 0.5); 
+}
+
+/* Responsive adjustment for tab navigation */
+@media (max-width: 576px) {
+    .tab-navigation {
+        flex-wrap: wrap; /* Allow tabs to wrap on very small screens */
+        width: 100%;
+        gap: 10px;
+    }
+    .tab-btn {
+        flex: 1 1 auto; /* Make tabs distribute space evenly */
+        font-size: 0.9rem;
+        padding: 8px 10px;
+    }
+    .tab-pane .info-columns {
+        flex-direction: column;
+    }
+}
+.bubbles {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bubbles span {
+    position: absolute;
+    bottom: -50px;
+    background: var(--bubble-color); /* Now uses the theme variable */
+    border-radius: 50%;
+    animation: bubbleUp linear infinite;
+}
+
+@keyframes bubbleUp {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-120vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* --- Image Container (The tricky part) --- */
+.image-container {
+    position: relative;
+    flex: 1;
+    max-width: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    /* Add transition for smooth hover movement */
+    transition: transform 0.5s ease-in-out;
+}
+
+.profile-img {
+    width: 300px;
+    height: auto;
+    border-radius: 50%;
+    object-fit: cover;
+    position: relative;
+    z-index: 2;
+}
+/* --- Mode Toggle (Neumorphism Style) --- */
+
+.mode-toggle {
+    /* Base Size and Appearance */
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--neon-color); 
+    background-color: transparent; /* No background */
+    
+    /* Center the icon */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    /* Remove neumorphism shadows - just neon glow */
+    box-shadow: 0 0 5px var(--neon-color);
+
+    transition: all 0.2s ease-in-out;
+}
+
+/*
+=====================================================
+    BACKGROUND BUBBLES (Fixed Position for all slides)
+=====================================================
+*/
+
+/* --- Bubbles --- */
+.bubbles {
+    position: fixed; /* FIX: Use fixed to cover the entire viewport */
+    top: 0;
+    left: 0;
+    width: 100vw;    /* FIX: Ensure it covers the full viewport width */
+    height: 100vh;   /* FIX: Ensure it covers the full viewport height */
+    pointer-events: none;
+    z-index: -1;     /* FIX: Crucial to place it behind all content */
+    overflow: hidden; /* Prevent scroll bars from the bubbles */
+}
+
+/* Allow section-specific bubbles to show */
+.hero-bubbles,
+.education-bubbles,
+.skills-bubbles,
+.contact-bubbles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.bubbles span,
+.hero-bubbles span,
+.education-bubbles span,
+.skills-bubbles span,
+.contact-bubbles span {
+    position: absolute;
+    bottom: -50px;
+    /* Color of the bubbles (using a lighter semi-transparent color) */
+    background: rgba(237, 234, 235, 0.3); 
+    border-radius: 50%;
+    animation: bubbleUp linear infinite;
+}
+/* Random sizes, positions, and speeds */
+.bubbles span:nth-child(1) { width: 15px; height: 15px; left: 5%; animation-duration: 12s; animation-delay: 0s; }
+.bubbles span:nth-child(2) { width: 25px; height: 25px; left: 15%; animation-duration: 15s; animation-delay: 2s; }
+.bubbles span:nth-child(3) { width: 10px; height: 10px; left: 25%; animation-duration: 10s; animation-delay: 1s; }
+.bubbles span:nth-child(4) { width: 20px; height: 20px; left: 35%; animation-duration: 14s; animation-delay: 3s; }
+.bubbles span:nth-child(5) { width: 30px; height: 30px; left: 45%; animation-duration: 18s; animation-delay: 2s; }
+.bubbles span:nth-child(6) { width: 12px; height: 12px; left: 55%; animation-duration: 11s; animation-delay: 0.5s; }
+.bubbles span:nth-child(7) { width: 22px; height: 22px; left: 65%; animation-duration: 16s; animation-delay: 1.5s; }
+.bubbles span:nth-child(8) { width: 18px; height: 18px; left: 75%; animation-duration: 13s; animation-delay: 2.2s; }
+.bubbles span:nth-child(9) { width: 28px; height: 28px; left: 85%; animation-duration: 19s; animation-delay: 0.7s; }
+.bubbles span:nth-child(10){ width: 14px; height: 14px; left: 95%; animation-duration: 12s; animation-delay: 3.5s; }
+
+/* Apply same bubble styles to all section-specific bubbles */
+.hero-bubbles span,
+.education-bubbles span,
+.skills-bubbles span,
+.contact-bubbles span {
+    width: 15px; height: 15px; left: 5%; animation-duration: 12s; animation-delay: 0s;
+}
+
+.hero-bubbles span:nth-child(1) { width: 15px; height: 15px; left: 5%; animation-duration: 12s; animation-delay: 0s; }
+.hero-bubbles span:nth-child(2) { width: 25px; height: 25px; left: 15%; animation-duration: 15s; animation-delay: 2s; }
+.hero-bubbles span:nth-child(3) { width: 10px; height: 10px; left: 25%; animation-duration: 10s; animation-delay: 1s; }
+.hero-bubbles span:nth-child(4) { width: 20px; height: 20px; left: 35%; animation-duration: 14s; animation-delay: 3s; }
+.hero-bubbles span:nth-child(5) { width: 30px; height: 30px; left: 45%; animation-duration: 18s; animation-delay: 2s; }
+
+.education-bubbles span:nth-child(1) { width: 15px; height: 15px; left: 5%; animation-duration: 12s; animation-delay: 0s; }
+.education-bubbles span:nth-child(2) { width: 25px; height: 25px; left: 15%; animation-duration: 15s; animation-delay: 2s; }
+.education-bubbles span:nth-child(3) { width: 10px; height: 10px; left: 25%; animation-duration: 10s; animation-delay: 1s; }
+.education-bubbles span:nth-child(4) { width: 20px; height: 20px; left: 35%; animation-duration: 14s; animation-delay: 3s; }
+.education-bubbles span:nth-child(5) { width: 30px; height: 30px; left: 45%; animation-duration: 18s; animation-delay: 2s; }
+
+.skills-bubbles span:nth-child(1) { width: 15px; height: 15px; left: 5%; animation-duration: 12s; animation-delay: 0s; }
+.skills-bubbles span:nth-child(2) { width: 25px; height: 25px; left: 15%; animation-duration: 15s; animation-delay: 2s; }
+.skills-bubbles span:nth-child(3) { width: 10px; height: 10px; left: 25%; animation-duration: 10s; animation-delay: 1s; }
+.skills-bubbles span:nth-child(4) { width: 20px; height: 20px; left: 35%; animation-duration: 14s; animation-delay: 3s; }
+.skills-bubbles span:nth-child(5) { width: 30px; height: 30px; left: 45%; animation-duration: 18s; animation-delay: 2s; }
+
+.contact-bubbles span:nth-child(1) { width: 15px; height: 15px; left: 5%; animation-duration: 12s; animation-delay: 0s; }
+.contact-bubbles span:nth-child(2) { width: 25px; height: 25px; left: 15%; animation-duration: 15s; animation-delay: 2s; }
+.contact-bubbles span:nth-child(3) { width: 10px; height: 10px; left: 25%; animation-duration: 10s; animation-delay: 1s; }
+.contact-bubbles span:nth-child(4) { width: 20px; height: 20px; left: 35%; animation-duration: 14s; animation-delay: 3s; }
+.contact-bubbles span:nth-child(5) { width: 30px; height: 30px; left: 45%; animation-duration: 18s; animation-delay: 2s; }
+
+/* Additional bubbles for more density */
+/* Update the CSS with the correct calculations and new variables */
+.bubbles span:nth-child(n+11) {
+    /* Set the dynamic size and position using the --n index variable */
+    width: calc(5px + 20px * (var(--n) / 15));
+    height: calc(5px + 20px * (var(--n) / 15));
+    left: calc(5% * var(--n));
+    
+    /* Use the calculated modulo variable set by JavaScript */
+    animation-duration: calc(10s + (var(--n-mod-10) * 1s));
+    animation-delay: calc(var(--n-mod-10) * 0.5s);
+}
+
+/* Bubble movement animation */
+@keyframes bubbleUp {
+    0% { transform: translateY(0) scale(1); opacity: 0.6; }
+    50% { transform: translateY(-50vh) scale(1.2); opacity: 0.4; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+/* ================== Skills Section 3D Cube ================== */
+.skills-section {
+    padding-top: 150px; /* Increased space above heading */
+    padding-bottom: 200px; /* Increased space below content */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--bg-color); /* Match your theme */
+    color: var(--text-color);
+    z-index: 1; /* Ensure content is above global bubbles */
+    position: relative;
+}
+
+.skills-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px; 
+    color: var(--neon-color);
+    text-shadow: 0 0 10px var(--neon-color);
+    padding-bottom: 100px; 
+    text-align: center;
+}
+
+/* Light Mode: Skills section heading neon */
+[data-theme="light"] .skills-section h2 {
+    color: var(--neon-color);
+    text-shadow: 0 0 10px var(--neon-color);
+}
+
+.skills-desc.upper {
+    text-align: center;
+    margin-bottom: 15px; 
+    font-size: 1.1rem;
+    color: var(--text-color);
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+/* Light Mode: Skills section text white */
+[data-theme="light"] .skills-desc.upper {
+    color: var(--text-color);
+}
+
+[data-theme="light"] .skills-desc {
+    color: var(--text-color);
+}
+
+[data-theme="light"] .skills-desc p {
+    color: var(--text-color);
+}
+
+.skills-container {
+    perspective: 900px; /* Enable 3D perspective */
+}
+
+.skills-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.skills-desc {
+    max-width: 250px;
+    color: var(--text-color);
+    text-align: center;
+}
+
+.skills-desc h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    color: var(--neon-color);
+    text-shadow: 0 0 8px var(--neon-color);
+    padding-left: 100;
+        
+}
+
+/* Light Mode: Skills desc heading neon */
+[data-theme="light"] .skills-desc h3 {
+    color: var(--neon-color);
+    text-shadow: 0 0 8px var(--neon-color);
+}
+
+.skills-desc p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+/* Cube Styles */
+.cube {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    transform-style: preserve-3d;
+    animation: spin 20s linear infinite;
+}
+
+.cube__face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--text-color);
+    text-align: center;
+    background-color: #3e526a;
+    box-shadow: inset 0 0 50px #02203c;
+    border: 1px solid #02203c;
+    border-radius: 10px;
+}
+
+/* Cube Faces Positioning */
+.cube-face--front { transform: rotateY(0deg) translateZ(100px); }
+.cube-face--back { transform: rotateY(180deg) translateZ(100px); }
+.cube-face--right { transform: rotateY(90deg) translateZ(100px); }
+.cube-face--left  { transform: rotateY(-90deg) translateZ(100px); }
+.cube-face--top { transform: rotateX(90deg) translateZ(100px); }
+.cube-face--bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+/* Cube Animation */
+@keyframes spin {
+    from { transform: rotateY(0deg); }
+    to  { transform: rotateY(360deg); }
+}
+
+/* Optional Shadow / Glow */
+.cube-face--bottom.shadow {
+    outline: none;
+    background: rgba(0,0,0,0);
+    box-shadow: 0 0 50px #000;
+}
+
+/* Responsive Adjustments (Combined the cube media queries) */
+@media (max-width: 992px) {
+    .skills-wrapper {
+        flex-direction: column;
+        gap: 20px; 
+    }
+    .skills-desc { max-width: 90%; }
+    .cube { width: 180px; height: 180px; }
+}
+
+@media (max-width: 576px) {
+    .cube { width: 150px; height: 150px; }
+    .cube__face { font-size: 1rem; }
+    .skills-desc.upper { font-size: 1rem; }
+}
+
+
+/* Pressed/Active State (Sunken Neumorphism) */
+.mode-toggle:hover {
+    color: #ff88b3; /* Slightly brighter neon on hover */
+    box-shadow: 0 0 15px var(--neon-color);
+}
+
+.mode-toggle:active {
+    /* Simple glow effect on click */
+    box-shadow: 0 0 20px var(--neon-color);
+}
+/* The neon glowing circle effect (using a pseudo-element) */
+.image-container::before {
+    content: '';
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: transparent;
+    border: 3px solid var(--neon-color);
+    z-index: 1;
+    /* Create the blur/glow effect using box-shadow */
+    box-shadow: 0 0 50px var(--neon-color), inset 0 0 50px var(--neon-color);
+    /* This rotation animation makes the glow look a bit more 'active' */
+    animation: pulseGlow 5s infinite alternate;
+    /* Transition for smooth hover glow change */
+    transition: box-shadow 0.5s ease-in-out;
+}
+
+/* --- INTERACTIVE GLOW ON HOVER --- */
+.image-container:hover {
+    transform: scale(1.05); /* Slight zoom on hover for the whole container */
+    cursor: pointer; /* Change cursor to indicate interactivity */
+}
+
+/* Target the pseudo-element when the main container is hovered */
+.image-container:hover::before {
+    animation-play-state: paused; /* Temporarily stop the automatic pulse animation */
+    
+    /* Increase the blur/spread of the box-shadow for an intense "flash" effect */
+    box-shadow: 
+        0 0 80px var(--neon-color), /* Larger outer glow */
+        inset 0 0 80px var(--neon-color); /* Larger inner glow */
+}
+
+/* --- Keyframe Animation --- */
+@keyframes pulseGlow {
+    from {
+        box-shadow: 0 0 30px var(--neon-color), inset 0 0 30px var(--neon-color);
+    }
+    to {
+        box-shadow: 0 0 70px var(--neon-color), inset 0 0 70px var(--neon-color);
+    }
+}
+
+
+/* --- Media Queries for Responsiveness --- */
+@media (max-width: 992px) {
+
+    /* --- Hero Section Adjustment --- */
+    .hero {
+        flex-direction: column; 
+        height: auto; 
+        padding-top: 30px;
+        padding-bottom: 50px;
+    }
+
+    .content, 
+    .image-container {
+        max-width: 100%; 
+        flex: none;
+    }
+
+    .image-container {
+        order: -1; 
+        padding: 40px 0;
+    }
+
+    .content h1 {
+        font-size: 3rem; 
+    }
+
+    .content h2 {
+        font-size: 1.2rem;
+    }
+
+    /* Center the button and social icons group */
+    .actions-and-social {
+        justify-content: center;
+        margin-top: 30px;
+        flex-wrap: wrap; 
+    }
+    /* --- Navbar Adjustment --- */
+    .navbar {
+        flex-wrap: wrap; 
+        justify-content: center;
+        padding: 15px 0;
+    }
+    
+    .navbar ul {
+        margin-top: 10px;
+        /* RESET margin-left: auto for small screens to center the links */
+        margin-right: 0; 
+        margin-left: 0;
+        width: 100%; /* Force UL to take full width to center links */
+        justify-content: center;
+        order: 1; /* Place UL below logo/toggle on wrap */
+    }
+
+    .logo, .mode-toggle {
+        order: 0; /* Keep them on the same line if possible */
+    }
+}
+
+
+/* --- Smaller Phone Specific Adjustments --- */
+@media (max-width: 576px) {
+    
+    body {
+        padding: 0 3%;
+    }
+
+    .content h1 {
+        font-size: 2.5rem; 
+        text-align: center;
+    }
+
+    .content h2 {
+        text-align: center;
+    }
+    
+    .content p {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    /* Center the navigation links */
+    .navbar ul {
+        justify-content: center;
+        width: 100%;
+        margin-top: 10px;
+    }
+
+    .navbar ul li {
+        margin: 0 10px;
+    }
+
+    /* Force button and social icons to stack vertically if they can't fit */
+    .actions-and-social {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
